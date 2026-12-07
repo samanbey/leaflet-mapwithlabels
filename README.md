@@ -4,6 +4,8 @@ Labels layers if the `label` option is present.
 
 Labels are only placed if there is no overlap.
 
+Supports Leaflet 2.0 (global) and 1.9.4.
+
 # Usage
 - include JavaScript and CSS file:
 ```HTML
@@ -18,12 +20,12 @@ const map = L.mapWithLabels('map_div');
 - set `label` option for layer objects, either as a string literal 
   or a function assigning label to layer objects
 ```JavaScript
-// add a marker with a label
+// add a marker with a label, in Leaflet 2.0 (global): `new L.Marker(...)`
 L.marker([47.5, 19.05], { label: 'Budapest' }).addTo(map);
 
 // fetch geojson data and create a polygon layer with labels
 fetch('hu_megyek.geojson').then(r => r.json()).then(d => {
-    L.geoJSON(d, {
+    L.geoJSON(d, {  // in Leaflet 2.0 (global): `new L.GeoJSON(...)`
         label: l => l.feature.properties.Nev, 
         labelPos: 'cc', 
         labelStyle: { color: 'darkblue', whiteSpace: 'normal', minWidth: '120px', textAlign: 'center' },
@@ -61,8 +63,8 @@ If any client input is used as labels, it is advisable to apply proper escaping 
 - L.GeoJSON does not pass over options to its custom Marker layers, 
   therefore if custom markers are used for GeoJSON points, label-specific options has to be included within marker factory function options:
     ``` javascript
-    L.geoJSON(d, {
-        pointToLayer: (gj, ll) => L.circleMarker(ll, {
+    L.geoJSON(d, {  // in Leaflet 2.0 (global): `new L.GeoJSON(...)`
+        pointToLayer: (gj, ll) => L.circleMarker(ll, {  // in Leaflet 2.0 (global): `new L.CircleMarker(...)`
             labelStyle: l => (l.feature.properties.place=='city'?{ textTransform: 'uppercase', fontWeight:'bold' }:{}),
             labelPriority: l => l.feature.properties.population,
             markerWithLabelOnly: true,
@@ -75,7 +77,13 @@ If any client input is used as labels, it is advisable to apply proper escaping 
   If the pointToLayer option is not used, it is enough to include `markersInheritOptions: true` in options.
         
 # Examples
-- 3182 Hungarian settlements as point objects: https://samanbey.github.io/leaflet-mapwithlabels/examples/example_points.html
-- Roads with numbers: https://samanbey.github.io/leaflet-mapwithlabels/examples/example_line.html
-- Polygons with label: https://samanbey.github.io/leaflet-mapwithlabels/examples/example_poly.html
-- Several layers with labels: https://samanbey.github.io/leaflet-mapwithlabels/examples/example.html
+- Leaflet 1.9:
+  - 3182 Hungarian settlements as point objects: https://samanbey.github.io/leaflet-mapwithlabels/examples/example_points.html
+  - Roads with numbers: https://samanbey.github.io/leaflet-mapwithlabels/examples/example_line.html
+  - Polygons with label: https://samanbey.github.io/leaflet-mapwithlabels/examples/example_poly.html
+  - Several layers with labels: https://samanbey.github.io/leaflet-mapwithlabels/examples/example.html
+- Leaflet 2.0 (in `examples/leaflet_v2/`):
+  - 3182 Hungarian settlements as point objects: https://samanbey.github.io/leaflet-mapwithlabels/examples/leaflet_v2/example_points.html
+  - Roads with numbers: https://samanbey.github.io/leaflet-mapwithlabels/examples/leaflet_v2/example_line.html
+  - Polygons with label: https://samanbey.github.io/leaflet-mapwithlabels/examples/leaflet_v2/example_poly.html
+  - Several layers with labels: https://samanbey.github.io/leaflet-mapwithlabels/examples/leaflet_v2/example.html

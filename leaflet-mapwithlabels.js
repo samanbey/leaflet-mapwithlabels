@@ -29,21 +29,18 @@ L.LayerGroup.include({
 	}    
 });
 
-L.MapWithLabels = L.Map.extend({
-    options: {
-        labelPane: 'tooltipPane'
-    },
-
-    _labelPosOrder: ['r', 'l'],
+class MapWithLabels extends L.Map {
     
-    initialize(id, options) {
-        L.Map.prototype.initialize.call(this, id, options);
+    constructor(id, options) {
+        //L.Map.prototype.initialize.call(this, id, options);
+        super(id, options);
         
+        this._labelPosOrder = ['r', 'l'];
         this._labels = {}; // labels, stored by their respective layerId
         this._labelContainer = L.DomUtil.create('div', '', this.getPane(this.options.labelPane));
         this.on('moveend', this._updateLabels);
         this.on('zoomanim', this._zoomAnim);
-    },
+    }
        
     addLayer(layer, updateLabels = true) {
         L.Map.prototype.addLayer.call(this, layer);
@@ -79,7 +76,7 @@ L.MapWithLabels = L.Map.extend({
             if (updateLabels)
                 this._updateLabels();
         }        
-    },
+    }
     
     removeLayer(layer, updateLabels = true) {
         let layerId = layer._leaflet_id;
@@ -90,7 +87,7 @@ L.MapWithLabels = L.Map.extend({
             if (updateLabels)
                 this._updateLabels(); // update labels is necessary. 
         }
-    },
+    }
 
     _zoomAnim(e) {
         /** recalculating label positions during zoom animation steps */
@@ -104,7 +101,7 @@ L.MapWithLabels = L.Map.extend({
                 ls.style.left = `${pos.x}px`; 
             }
         }
-    },
+    }
     
     _addOffset(pos, labelPos, gap, label) {
         /** calculates the label position relative to the anchor point */
@@ -122,14 +119,14 @@ L.MapWithLabels = L.Map.extend({
                 pos.y -= label.anchor[1] + label.lh/2;
                 break;
         }
-    },
+    }
         
     _intersects(bb1, bb2) {
         /** checks if two bounding boxes intersect */
-        let b1 = L.bounds([[bb1.x1, bb1.y1], [bb1.x2, bb1.y2]]), 
-            b2 = L.bounds([[bb2.x1, bb2.y1], [bb2.x2, bb2.y2]]);
+        let b1 = new L.Bounds([[bb1.x1, bb1.y1], [bb1.x2, bb1.y2]]), 
+            b2 = new L.Bounds([[bb2.x1, bb2.y1], [bb2.x2, bb2.y2]]);
         return b1.intersects(b2);
-    },
+    }
     
     _updateLabels() {
         /** updates labels on map */
@@ -255,14 +252,14 @@ L.MapWithLabels = L.Map.extend({
                 lab.span.style.left = `${pos.x}px`; 
             }
         }
-    },
+    }
     _positionsOnLinestring(ls, dist) {
         /** returns a list of [x, y] label positions along a linestring (L.Polyline) in `dist` pixel distances */
         // cartesian distance of two points
         let pdist = (p1, p2) => Math.sqrt((p2.x - p1.x)*(p2.x - p1.x) + (p2.y - p1.y)*(p2.y - p1.y));  
         // point between p1 and p2, in d distance from p1
         let inbetween = (p1, p2, d) => {
-            s = pdist(p1, p2);
+            let s = pdist(p1, p2);
             if (s==0) 
                 return { x: p1.x, y: p1.y }
             return { x: p1.x + (p2.x-p1.x)*d/s, y: p1.y + (p2.y-p1.y)*d/s }
@@ -297,9 +294,18 @@ L.MapWithLabels = L.Map.extend({
         }
         return pts;       
     }
-});
+};
+
+// 1.x keeps defaults on the prototype, and without a copy of its own,
+// mergeOptions would change the defaults of every L.Map
+if (L.version.startsWith('1.')) {
+	MapWithLabels.prototype.options = Object.create(L.Map.prototype.options);
+}
+MapWithLabels.mergeOptions({labelPane: 'tooltipPane'});
+
 
 /** factory function */
 L.mapWithLabels = function(id, options) {
-    return new L.MapWithLabels(id, options);
+    return new MapWithLabels(id, options);
 };
+
