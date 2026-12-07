@@ -77,8 +77,13 @@ If any client input is used as labels, it is advisable to apply proper escaping 
   If the pointToLayer option is not used, it is enough to include `markersInheritOptions: true` in options.
         
 # Examples
-- 3182 Hungarian settlements as point objects: https://samanbey.github.io/leaflet-mapwithlabels/examples/example_points.html
-- Roads with numbers: https://samanbey.github.io/leaflet-mapwithlabels/examples/example_line.html
-- Polygons with label: https://samanbey.github.io/leaflet-mapwithlabels/examples/example_poly.html
-- Several layers with labels: https://samanbey.github.io/leaflet-mapwithlabels/examples/example.html
-- For Leaflet 2.0, see the examples in `examples/leaflet_v2/`
+- Leaflet 1.9:
+  - 3182 Hungarian settlements as point objects: https://samanbey.github.io/leaflet-mapwithlabels/examples/example_points.html
+  - Roads with numbers: https://samanbey.github.io/leaflet-mapwithlabels/examples/example_line.html
+  - Polygons with label: https://samanbey.github.io/leaflet-mapwithlabels/examples/example_poly.html
+  - Several layers with labels: https://samanbey.github.io/leaflet-mapwithlabels/examples/example.html
+- Leaflet 2.0 (in `examples/leaflet_v2/`):
+  - 3182 Hungarian settlements as point objects: https://samanbey.github.io/leaflet-mapwithlabels/examples/leaflet_v2/example_points.html
+  - Roads with numbers: https://samanbey.github.io/leaflet-mapwithlabels/examples/leaflet_v2/example_line.html
+  - Polygons with label: https://samanbey.github.io/leaflet-mapwithlabels/examples/leaflet_v2/example_poly.html
+  - Several layers with labels: https://samanbey.github.io/leaflet-mapwithlabels/examples/leaflet_v2/example.html
