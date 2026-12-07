@@ -61,7 +61,7 @@
             const hydro = new L.LayerGroup().addTo(map);
 
             // large rivers
-            fetch('data/folyok_poly.geojson').then(r => r.json()).then(d => {
+            fetch('../data/folyok_poly.geojson').then(r => r.json()).then(d => {
                 new L.GeoJSON(d, {
                     label: l=>l.feature.properties.Nev, 
                     labelPos: 'cc', 
@@ -73,7 +73,7 @@
             });
 
             // large lakes
-            fetch('data/nagytavak.geojson').then(r => r.json()).then(d => {
+            fetch('../data/nagytavak.geojson').then(r => r.json()).then(d => {
                 new L.GeoJSON(d, {
                     label: l=>l.feature.properties.Nev, 
                     labelPos: 'cc', 
@@ -85,7 +85,7 @@
             });
             
             // minor rivers
-            fetch('data/folyok.geojson').then(r => r.json()).then(d => {
+            fetch('../data/folyok.geojson').then(r => r.json()).then(d => {
                 new L.GeoJSON(d, {
                     label: l=>l.feature.properties.Nev, 
                     labelPos: 'cc', 
@@ -98,7 +98,7 @@
            
             // main road network
             var roads = new L.LayerGroup().addTo(map);
-            fetch('data/utak.geojson').then(r => r.json()).then(d => {
+            fetch('../data/utak.geojson').then(r => r.json()).then(d => {
                 new L.GeoJSON(d, {
                     label: l=>l.feature.properties.szam.replace(';','<br/>'), 
                     labelPriority: l=>l.feature.properties.szam.startsWith('M')?1000:500,
@@ -116,7 +116,7 @@
 
             // settlements
             var settlements = new L.LayerGroup().addTo(map);
-            fetch('data/hu_settl.geojson').then(r => r.json()).then(d => {
+            fetch('../data/hu_settl.geojson').then(r => r.json()).then(d => {
                 new L.GeoJSON(d, {
                     markersInheritOptions: true,
                     pointToLayer: (gj, ll) => new L.CircleMarker(ll, {
